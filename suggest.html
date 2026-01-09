@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggest Post - TechNews</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --primary-color: #00d9ff;
+            --secondary-color: #0099cc;
+            --dark-bg: #0f1419;
+            --dark-panel: #1a1f2e;
+            --white: #ffffff;
+            --gray: #f7fafc;
+            --gray-2: #a0aec0;
+            --text-color: #1a1f2e;
+            --border-color: #e2e8f0;
+        }
+
+        [data-theme="dark"] {
+            --text-color: #e2e8f0;
+            --dark-bg: #0f1419;
+            --dark-panel: #16191f;
+            --border-color: #2a3447;
+        }
+
+        [data-theme="bark"] {
+            --text-color: #f7efe6;
+            --dark-bg: #1f1410;
+            --dark-panel: #2b1d18;
+            --border-color: #3b2a22;
+            --primary-color: #d97706; /* amber/bark accent */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color, #f5f7fa);
+            color: var(--text-color);
+            transition: background-color 0.28s ease, color 0.28s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f1419;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: linear-gradient(90deg, var(--white) 0%, rgba(255, 255, 255, 0.95) 100%);
+            border-bottom: 2px solid #e8eef5;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] .top-nav {
+            background: linear-gradient(90deg, #16191f 0%, rgba(22, 25, 31, 0.98) 100%);
+            border-bottom-color: #2a3447;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            min-width: fit-content;
+        }
+
+        .nav-logo:hover {
+            color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        /* Modern nav additions */
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background: rgba(0,217,255,0.08);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-hamburger {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; position: absolute; top: 64px; left: 12px; right: 12px; background: var(--white); flex-direction: column; padding: 12px; gap: 8px; border-radius: 12px; box-shadow: 0 10px 30px rgba(10,10,20,0.08); }
+            [data-theme="dark"] .nav-links { background: var(--dark-panel); }
+            .nav-links.open { display: flex; }
+            .nav-hamburger { display: inline-flex; }
+        }
+
+        .logo-icon {
+            font-size: 1.6rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-bar {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--gray-2);
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 16px 10px 40px;
+            border: 1.5px solid #e8eef5;
+            border-radius: 24px;
+            background-color: var(--input-bg, #f7fafc);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        [data-theme="dark"] .search-bar input {
+            background-color: #131820;
+            border-color: #2a3447;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--gray-2);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+            background-color: var(--white);
+        }
+
+        [data-theme="dark"] .search-bar input:focus {
+            background-color: #1a2332;
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1.5px solid #e8eef5;
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        [data-theme="dark"] .filter-btn {
+            border-color: #2a3447;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            position: relative;
+            font-size: 1.2rem;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 8px;
+            height: 8px;
+            background: #ff4757;
+            border-radius: 50%;
+            animation: pulse-badge 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .user-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px;
+            border-left: 1.5px solid #e8eef5;
+        }
+
+        [data-theme="dark"] .user-status {
+            border-left-color: #2a3447;
+        }
+
+        .user-avatar-small {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #667eea 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .user-avatar-small:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 217, 255, 0.3);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #00a8cc 100%);
+            color: var(--dark-bg);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 217, 255, 0.3);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Suggest Post Form */
+        .suggest-form {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] .suggest-form {
+            background-color: var(--dark-panel);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .form-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: var(--gray-2);
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--gray);
+            color: var(--text-color);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] .form-input {
+            background-color: #131820;
+            border-color: #2a3447;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+        }
+
+        /* Image upload & preview */
+        .image-upload-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .image-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px dashed var(--border-color);
+            background: transparent;
+            cursor: pointer;
+            color: var(--text-color);
+            font-weight: 700;
+        }
+
+        .image-preview {
+            width: 160px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .image-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #00d9ff 0%, #0099cc 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(0, 217, 255, 0.3);
+        }
+
+        .success-message h3 {
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+
+            .suggest-form {
+                padding: 24px;
+            }
+
+            .form-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+    <a href="index.html" class="nav-logo">
+        <span class="logo-icon">📡</span>
+        <span>TechNews</span>
+    </a>
+    
+    <div class="search-container">
+        <div class="search-bar">
+            <i class='bx bx-search search-icon'></i>
+            <input type="text" placeholder="Search posts, topics, people..." id="searchInput">
+        </div>
+        <div class="search-filters">
+            <button class="filter-btn" title="Latest" onclick="filterSearch('latest')">🔥 Latest</button>
+            <button class="filter-btn" title="Trending" onclick="filterSearch('trending')">📈 Trending</button>
+            <button class="filter-btn" title="People" onclick="filterSearch('people')">👥 People</button>
+        </div>
+    </div>
+
+    <div class="nav-right">
+        <button class="nav-btn" title="Notifications" onclick="showNotifications()">
+            <i class='bx bxs-bell'></i>
+            <span class="notification-badge"></span>
+        </button>
+        <a href="community.html" class="nav-btn" title="Home" aria-label="Home">
+            <i class='bx bxs-home'></i>
+        </a>
+        <button id="theme-toggle" class="nav-btn" title="Toggle theme">
+            <i class='bx bxs-sun'></i>
+        </button>
+        <div class="user-status">
+            <a href="profile.html" class="user-avatar-small" id="userAvatarSmall" title="User Profile" style="text-decoration: none; color: white;">U</a>
+            <button class="logout-btn" onclick="logout()">
+                <i class='bx bx-log-out'></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container">
+    <!-- Success Message -->
+    <div id="successMessage" class="success-message">
+        <h3>🎉 Post Suggestion Submitted!</h3>
+        <p>Your suggestion has been sent to our admin team for review. We'll get back to you soon!</p>
+        <div class="success-actions" style="margin-top:12px; display:flex; gap:8px; justify-content:center;">
+            <a href="index.html" class="btn-secondary">Back to Home</a>
+            <a href="community.html" class="btn-primary" style="text-decoration:none; display:inline-block;">View Community</a>
+            <a href="admin.html" class="btn-secondary" style="display:inline-block;">Admin Panel</a>
+        </div>
+    </div>
+
+    <!-- Suggest Post Form -->
+    <div class="suggest-form">
+        <div class="form-header">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+                <a href="profile.html" id="userInitial" class="user-avatar" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(135deg,#00d9ff,#667eea);color:#fff;font-weight:700;font-size:1.1rem;">U</a>
+                <div>
+                    <p id="displayUsername" style="margin:0;font-weight:700;color:var(--text-color)">User</p>
+                    <a href="profile.html" style="font-size:0.85rem;color:var(--gray-2);text-decoration:none;">View profile</a>
+                </div>
+            </div>
+            <h1>Suggest a Post</h1>
+            <p>Have an idea for a great tech article? Share it with us! Our admin team will review your suggestion.</p>
+        </div>
+
+        <form id="suggestForm">
+            <div class="form-group">
+                <label for="postTitle" class="form-label">Post Title *</label>
+                <input type="text" id="postTitle" class="form-input" placeholder="Enter an engaging title for your post suggestion" required>
+            </div>
+
+            <div class="form-group">
+                <label for="postContent" class="form-label">Post Content *</label>
+                <textarea id="postContent" class="form-input form-textarea" placeholder="Describe your post idea in detail. What should it cover? Why would it be interesting?" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="postTags" class="form-label">Tags (optional)</label>
+                <input type="text" id="postTags" class="form-input" placeholder="e.g., #javascript, #webdev, #tutorial (separate with commas)">
+            </div>
+
+            <div class="form-group">
+                <label for="yourName" class="form-label">Your Name *</label>
+                <input type="text" id="yourName" class="form-input" placeholder="How should we credit you?" required>
+            </div>
+
+            <div class="form-group">
+                <label for="yourEmail" class="form-label">Your Email *</label>
+                <input type="email" id="yourEmail" class="form-input" placeholder="We'll use this to contact you about your suggestion" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Attach a Photo (optional)</label>
+                <div class="image-upload-row">
+                    <label for="postImage" class="image-upload-btn">
+                        <i class='bx bx-image'></i>
+                        <span>Add Photo</span>
+                    </label>
+                    <input type="file" id="postImage" accept="image/*" style="display:none" />
+                    <div id="imagePreview" class="image-preview" aria-hidden="true">No image</div>
+                    <button type="button" id="removeImageBtn" class="btn-secondary" style="display:none;">Remove</button>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="clearForm()">Clear Form</button>
+                <button type="submit" class="btn-primary">Submit Suggestion</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Allow guests to suggest posts; treat logged-in users specially
+    const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+    const username = isLoggedIn ? (localStorage.getItem('username') || 'User') : 'Guest';
+    const userInitial = username.charAt(0).toUpperCase();
+    document.getElementById('userInitial').textContent = userInitial;
+    document.getElementById('displayUsername').textContent = username;
+    
+    // Load profile photo if available and apply to preview (only for logged-in users)
+    const savedPhoto = localStorage.getItem('profilePhoto');
+    const userAvatarSmall = document.getElementById('userAvatarSmall');
+    const userInitialEl = document.getElementById('userInitial');
+    if (savedPhoto && isLoggedIn) {
+        if (userAvatarSmall) {
+            userAvatarSmall.style.backgroundImage = `url('${savedPhoto}')`;
+            userAvatarSmall.style.backgroundSize = 'cover';
+            userAvatarSmall.style.backgroundPosition = 'center';
+            userAvatarSmall.textContent = '';
+        }
+        if (userInitialEl) {
+            userInitialEl.style.backgroundImage = `url('${savedPhoto}')`;
+            userInitialEl.style.backgroundSize = 'cover';
+            userInitialEl.style.backgroundPosition = 'center';
+            userInitialEl.textContent = '';
+        }
+    } else {
+        if (userAvatarSmall) userAvatarSmall.textContent = userInitial;
+        if (userInitialEl) userInitialEl.textContent = userInitial;
+    }
+
+    // Listen for profile photo changes from other tabs/profile page
+    window.addEventListener('profilePhotoChanged', function() {
+        const updatedPhoto = localStorage.getItem('profilePhoto');
+        if (updatedPhoto) {
+            if (userAvatarSmall) {
+                userAvatarSmall.style.backgroundImage = `url('${updatedPhoto}')`;
+                userAvatarSmall.style.backgroundSize = 'cover';
+                userAvatarSmall.style.backgroundPosition = 'center';
+                userAvatarSmall.textContent = '';
+            }
+            if (userInitialEl) {
+                userInitialEl.style.backgroundImage = `url('${updatedPhoto}')`;
+                userInitialEl.style.backgroundSize = 'cover';
+                userInitialEl.style.backgroundPosition = 'center';
+                userInitialEl.textContent = '';
+            }
+        }
+    });
+
+    // Also listen to storage changes for real-time sync between tabs
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'profilePhoto') {
+            const updatedPhoto = e.newValue;
+            if (updatedPhoto) {
+                if (userAvatarSmall) {
+                    userAvatarSmall.style.backgroundImage = `url('${updatedPhoto}')`;
+                    userAvatarSmall.style.backgroundSize = 'cover';
+                    userAvatarSmall.style.backgroundPosition = 'center';
+                    userAvatarSmall.textContent = '';
+                }
+                if (userInitialEl) {
+                    userInitialEl.style.backgroundImage = `url('${updatedPhoto}')`;
+                    userInitialEl.style.backgroundSize = 'cover';
+                    userInitialEl.style.backgroundPosition = 'center';
+                    userInitialEl.textContent = '';
+                }
+            }
+        }
+    });
+
+    // Search and filter functions
+    function filterSearch(type) {
+        const query = document.getElementById('searchInput').value;
+        if (!query.trim()) {
+            alert(`Please enter a search term to filter by ${type}`);
+            return;
+        }
+        console.log(`Searching for "${query}" in ${type} category`);
+        alert(`Searching for "${query}" in ${type} posts! 🔍`);
+    }
+
+    // Show notifications
+    function showNotifications() {
+        alert('No new notifications yet! 🔔');
+    }
+
+    // Logout
+    function logout() {
+        localStorage.removeItem('userLoggedIn');
+        localStorage.removeItem('username');
+        localStorage.removeItem('email');
+        window.location.href = 'guest.html';
+    }
+
+    // Theme toggle (cycles: light -> dark -> bark)
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute('data-theme') || 'light';
+        let newTheme = 'dark';
+        if (currentTheme === 'light') newTheme = 'dark';
+        else if (currentTheme === 'dark') newTheme = 'bark';
+        else newTheme = 'light';
+
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+
+        // update icon for clarity
+        const icon = this.querySelector('i');
+        if (icon) {
+            if (newTheme === 'dark') icon.className = 'bx bxs-moon';
+            else if (newTheme === 'bark') icon.className = 'bx bxs-star';
+            else icon.className = 'bx bxs-sun';
+        }
+    });
+
+    // Load theme on page load
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    // set initial icon
+    try {
+        const tbtn = document.getElementById('theme-toggle');
+        if (tbtn) {
+            const icon = tbtn.querySelector('i');
+            if (icon) {
+                if (savedTheme === 'dark') icon.className = 'bx bxs-moon';
+                else if (savedTheme === 'bark') icon.className = 'bx bxs-star';
+                else icon.className = 'bx bxs-sun';
+            }
+        }
+    } catch(e) {}
+
+    // Form handling
+    let selectedImageDataURL = null;
+    const postImageInput = document.getElementById('postImage');
+    const imagePreview = document.getElementById('imagePreview');
+    const removeImageBtn = document.getElementById('removeImageBtn');
+
+    if (postImageInput) {
+        postImageInput.addEventListener('change', function(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                alert('Please select an image file.');
+                postImageInput.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                selectedImageDataURL = ev.target.result;
+                if (imagePreview) {
+                    imagePreview.innerHTML = `<img src="${selectedImageDataURL}" alt="preview" />`;
+                    imagePreview.setAttribute('aria-hidden','false');
+                }
+                if (removeImageBtn) removeImageBtn.style.display = 'inline-block';
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    if (removeImageBtn) {
+        removeImageBtn.addEventListener('click', function() {
+            selectedImageDataURL = null;
+            if (postImageInput) postImageInput.value = '';
+            if (imagePreview) { imagePreview.innerHTML = 'No image'; imagePreview.setAttribute('aria-hidden','true'); }
+            removeImageBtn.style.display = 'none';
+        });
+    }
+    document.getElementById('suggestForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const title = document.getElementById('postTitle').value.trim();
+        const content = document.getElementById('postContent').value.trim();
+        const tags = document.getElementById('postTags').value.trim();
+        const name = document.getElementById('yourName').value.trim();
+        const email = document.getElementById('yourEmail').value.trim();
+        
+        if (!title || !content || !name || !email) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+        
+        // Create suggestion object
+        const suggestion = {
+            id: Date.now(),
+            title: title,
+            content: content,
+            tags: tags,
+            image: selectedImageDataURL || null,
+            authorName: name,
+            authorEmail: email,
+            submittedBy: username,
+            submittedAt: new Date().toISOString(),
+            status: 'pending' // pending, approved, rejected
+        };
+        
+        // Save to localStorage
+        let suggestions = JSON.parse(localStorage.getItem('postSuggestions') || '[]');
+        suggestions.push(suggestion);
+        localStorage.setItem('postSuggestions', JSON.stringify(suggestions));
+
+        // mark latest suggestion so admin can highlight it
+        try { localStorage.setItem('lastSuggestionId', String(suggestion.id)); } catch (e) { /* ignore */ }
+        
+        // Show success message
+        document.getElementById('successMessage').style.display = 'block';
+        
+        // Clear form
+        clearForm();
+        
+        // Scroll to top to show success message
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        // Notify other pages (admin) that suggestions changed
+        try { window.dispatchEvent(new Event('postSuggestionsChanged')); } catch (e) { /* ignore */ }
+
+        // If the submitter is an admin, open the admin panel to review immediately
+        if (localStorage.getItem('isAdmin')) {
+            try { window.open('admin.html', '_blank'); } catch (e) { /* ignore */ }
+        }
+
+        alert('Thank you for your suggestion! Our admin team will review it soon.');
+    });
+
+    // Clear form function
+    function clearForm() {
+        document.getElementById('postTitle').value = '';
+        document.getElementById('postContent').value = '';
+        document.getElementById('postTags').value = '';
+        document.getElementById('yourName').value = '';
+        document.getElementById('yourEmail').value = '';
+        // clear image
+        selectedImageDataURL = null;
+        const pi = document.getElementById('postImage'); if (pi) pi.value = '';
+        const ip = document.getElementById('imagePreview'); if (ip) { ip.innerHTML = 'No image'; ip.setAttribute('aria-hidden','true'); }
+        const rb = document.getElementById('removeImageBtn'); if (rb) rb.style.display = 'none';
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In / Create Account - TechNews</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #00d9ff;
+        --secondary-color: #0099cc;
+        --dark-bg: #0f1419;
+        --dark-panel: #1a1f2e;
+        --white: #ffffff;
+        --gray: #f7fafc;
+        --gray-2: #a0aec0;
+        --text-color: #1a1f2e;
+      }
+
+      * {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .container {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        height: 100vh;
+      }
+
+      .col {
+        width: 50%;
+      }
+
+      .align-items-center {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .flex-col {
+        flex-direction: column;
+      }
+
+      .form-wrapper {
+        width: 100%;
+        max-width: 28rem;
+      }
+
+      .form {
+        padding: 2rem 1.5rem;
+        background-color: var(--white);
+        border-radius: 1.5rem;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        transform: scale(0);
+        transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        transition-delay: 1s;
+      }
+
+      .input-group {
+        position: relative;
+        width: 100%;
+        margin: 1.2rem 0;
+      }
+
+      .input-group i {
+        position: absolute;
+        top: 50%;
+        left: 1rem;
+        transform: translateY(-50%);
+        font-size: 1.3rem;
+        color: var(--gray-2);
+        transition: color 0.3s ease;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 0.8rem 3rem;
+        font-size: 0.95rem;
+        background-color: var(--gray);
+        border-radius: 0.6rem;
+        border: 1px solid #e2e8f0;
+        outline: none;
+        transition: all 0.3s ease;
+        color: var(--text-color);
+      }
+
+      .input-group input::placeholder {
+        color: var(--gray-2);
+      }
+
+      .input-group input:focus {
+        border: 1px solid var(--primary-color);
+        background-color: var(--white);
+        box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+      }
+
+      .input-group input:focus ~ i {
+        color: var(--primary-color);
+      }
+
+      .form button {
+        cursor: pointer;
+        width: 100%;
+        padding: 0.8rem 0;
+        border-radius: 0.6rem;
+        border: none;
+        background-color: var(--primary-color);
+        color: var(--dark-bg);
+        font-size: 1.1rem;
+        font-weight: 700;
+        outline: none;
+        margin-top: 0.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .form button:active {
+        transform: translateY(0);
+      }
+
+      .form p {
+        margin: 1rem 0;
+        font-size: 0.8rem;
+        color: var(--gray-2);
+      }
+
+      .form p b {
+        color: var(--primary-color);
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      .form p b:hover {
+        color: var(--secondary-color);
+      }
+
+      .pointer {
+        cursor: pointer;
+      }
+
+      /* Form visibility */
+      .container.sign-in .form.sign-in,
+      .container.sign-up .form.sign-up {
+        transform: scale(1);
+      }
+
+      /* Content Section */
+      .content-row {
+        position: absolute;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 6;
+        width: 100%;
+        height: 100vh;
+      }
+
+      .text {
+        margin: 4rem;
+        color: var(--white);
+        transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .text h2 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin: 2rem 0;
+        transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .text p {
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+        transition-delay: 0.2s;
+      }
+
+      .img {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .img img {
+        width: 30vw;
+        transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+        transition-delay: 0.4s;
+      }
+
+      .text.sign-in h2,
+      .text.sign-in p,
+      .img.sign-in img {
+        transform: translateX(-250%);
+      }
+
+      .text.sign-up h2,
+      .text.sign-up p,
+      .img.sign-up img {
+        transform: translateX(250%);
+      }
+
+      .container.sign-in .text.sign-in h2,
+      .container.sign-in .text.sign-in p,
+      .container.sign-in .img.sign-in img,
+      .container.sign-up .text.sign-up h2,
+      .container.sign-up .text.sign-up p,
+      .container.sign-up .img.sign-up img {
+        transform: translateX(0);
+      }
+
+      /* Background */
+      .container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 300vw;
+        transform: translate(35%, 0);
+        background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%);
+        transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 6;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        border-bottom-right-radius: max(50vw, 50vh);
+        border-top-left-radius: max(50vw, 50vh);
+      }
+
+      .container.sign-in::before {
+        transform: translate(0, 0);
+        right: 50%;
+      }
+
+      .container.sign-up::before {
+        transform: translate(100%, 0);
+        right: 50%;
+      }
+
+      /* Responsive */
+      @media only screen and (max-width: 768px) {
+        .container::before,
+        .container.sign-in::before,
+        .container.sign-up::before {
+          height: 100vh;
+          border-bottom-right-radius: 0;
+          border-top-left-radius: 0;
+          z-index: 0;
+          transform: none;
+          right: 0;
+        }
+
+        .container.sign-in .col.sign-in,
+        .container.sign-up .col.sign-up {
+          transform: translateY(0);
+        }
+
+        .content-row {
+          align-items: flex-start !important;
+        }
+
+        .content-row .col {
+          transform: translateY(0);
+          background-color: unset;
+        }
+
+        .col {
+          width: 100%;
+          position: absolute;
+          padding: 2rem;
+          background-color: var(--white);
+          border-top-left-radius: 2rem;
+          border-top-right-radius: 2rem;
+          transform: translateY(100%);
+          transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .row {
+          align-items: flex-end;
+          justify-content: flex-end;
+        }
+
+        .form {
+          box-shadow: none;
+          margin: 0;
+          padding: 1.5rem 1rem;
+          border-radius: 1.5rem 1.5rem 0 0;
+        }
+
+        .text {
+          margin: 0;
+        }
+
+        .text p {
+          display: none;
+        }
+
+        .text h2 {
+          margin: 0.5rem;
+          font-size: 2rem;
+        }
+
+        .text.sign-in h2,
+        .text.sign-in p,
+        .img.sign-in img,
+        .text.sign-up h2,
+        .text.sign-up p,
+        .img-sign-up img {
+          transform: translateX(0);
+        }
+
+        .input-group {
+          margin: 0.8rem 0;
+        }
+
+        .form-wrapper {
+          max-width: 100%;
+        }
+
+        /* FIX: prevent sign-in and sign-up content from stacking/overlapping */
+        /* show only the active side's text and image on small screens */
+        .container.sign-in .text.sign-up,
+        .container.sign-up .text.sign-in,
+        .container.sign-in .img.sign-up,
+        .container.sign-up .img.sign-in {
+          display: none !important;
+        }
+
+        .container.sign-in .text.sign-in,
+        .container.sign-up .text.sign-up,
+        .container.sign-in .img.sign-in,
+        .container.sign-up .img.sign-up {
+          display: block !important;
+        }
+      }
+
+      @media only screen and (max-width: 480px) {
+        .form {
+          padding: 1.2rem 0.8rem;
+        }
+
+        .input-group {
+          margin: 0.6rem 0;
+        }
+
+        .input-group input {
+          padding: 0.7rem 2.5rem;
+          font-size: 0.9rem;
+        }
+
+        .form button {
+          padding: 0.7rem 0;
+          font-size: 1rem;
+        }
+
+        .text h2 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container" class="container sign-in">
+      <!-- FORM SECTION -->
+      <div class="row">
+        <!-- SIGN UP -->
+        <div class="col align-items-center flex-col sign-up">
+          <div class="form-wrapper align-items-center">
+            <div class="form sign-up">
+              <div class="input-group">
+                <i class="bx bxs-user"></i>
+                <input type="text" placeholder="Username" id="signupUsername" />
+              </div>
+              <div class="input-group">
+                <i class="bx bx-mail-send"></i>
+                <input type="email" placeholder="Email" id="signupEmail" />
+              </div>
+              <div class="input-group">
+                <i class="bx bxs-lock-alt"></i>
+                <input
+                  type="password"
+                  placeholder="Password"
+                  id="signupPassword"
+                />
+              </div>
+              <div class="input-group">
+                <i class="bx bxs-lock-alt"></i>
+                <input
+                  type="password"
+                  placeholder="Confirm password"
+                  id="signupConfirmPassword"
+                />
+              </div>
+              <button onclick="handleSignUp()">Sign in</button>
+              <p>
+                <span>Already have an account?</span>
+                <b onclick="toggle()" class="pointer">Login</b>
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- END SIGN UP -->
+
+        <!-- SIGN IN -->
+        <div class="col align-items-center flex-col sign-in">
+          <div class="form-wrapper align-items-center">
+            <div class="form sign-in">
+              <div class="input-group">
+                <i class="bx bxs-user"></i>
+                <input type="text" placeholder="Username" id="signinUsername" />
+              </div>
+              <div class="input-group">
+                <i class="bx bxs-lock-alt"></i>
+                <input
+                  type="password"
+                  placeholder="Password"
+                  id="signinPassword"
+                />
+              </div>
+              <button onclick="handleSignIn()">Login</button>
+              <p>
+                <b class="pointer" style="cursor: pointer">Forgot password?</b>
+              </p>
+              <p>
+                <span>Don't have an account?</span>
+                <b onclick="toggle()" class="pointer">Sign in</b>
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- END SIGN IN -->
+      </div>
+      <!-- END FORM SECTION -->
+
+      <!-- CONTENT SECTION -->
+      <div class="row content-row">
+        <!-- SIGN IN CONTENT -->
+        <div class="col align-items-center flex-col">
+          <div class="text sign-in">
+            <h2>Welcome!</h2>
+            <p>Sign in to access all TechNews features</p>
+          </div>
+          <div class="img sign-in">
+            <!-- Optional: Add illustration here -->
+          </div>
+        </div>
+        <!-- END SIGN IN CONTENT -->
+
+        <!-- SIGN UP CONTENT -->
+        <div class="col align-items-center flex-col">
+          <div class="img sign-up">
+            <!-- Optional: Add illustration here -->
+          </div>
+          <div class="text sign-up">
+            <h2>Join Us!</h2>
+            <p>Create an account to start reading</p>
+          </div>
+        </div>
+        <!-- END SIGN UP CONTENT -->
+      </div>
+      <!-- END CONTENT SECTION -->
+    </div>
+
+    <script>
+      const container = document.getElementById("container");
+
+      function toggle() {
+        container.classList.toggle("sign-in");
+        container.classList.toggle("sign-up");
+      }
+
+      // Helper to find common username/password inputs used in this page
+      function getCredentials() {
+        // Prefer the explicit sign-in input IDs (signinUsername / signinPassword).
+        // Fall back to generic selectors only if those are missing.
+        const usernameEl =
+          document.getElementById("signinUsername") ||
+          document.getElementById("signin-username") ||
+          document.querySelector('input[name="username"]') ||
+          document.querySelector('input[type="text"]');
+        const passwordEl =
+          document.getElementById("signinPassword") ||
+          document.getElementById("signin-password") ||
+          document.querySelector('input[name="password"]') ||
+          document.querySelector('input[type="password"]');
+
+        return {
+          username: usernameEl ? String(usernameEl.value).trim() : "",
+          password: passwordEl ? String(passwordEl.value) : "",
+        };
+      }
+
+      function handleSignIn(e) {
+        if (e && e.preventDefault) e.preventDefault();
+
+        const { username, password } = getCredentials();
+
+        // Remove any "Login as admin" button if present (we no longer use it)
+        const adminBtn =
+          document.getElementById("loginAsAdminBtn") ||
+          document.querySelector(".login-as-admin");
+        if (adminBtn) adminBtn.remove();
+
+        // If admin credentials, mark admin and go to admin page
+        if (username === "admin" && password === "123") {
+          localStorage.setItem("userLoggedIn", "true");
+          localStorage.setItem("username", "admin");
+          localStorage.setItem("isAdmin", "true");
+          window.location.href = "admin.html";
+          return;
+        }
+
+        // If demo user credentials, log in as regular user
+        if (username === "user" && password === "123") {
+          localStorage.setItem("userLoggedIn", "true");
+          localStorage.setItem("username", "user");
+          localStorage.removeItem("isAdmin");
+          window.location.href = "community.html";
+          return;
+        }
+
+        // Basic fallback sign-in behaviour for other users (demo-level)
+        if (username && password) {
+          localStorage.setItem("userLoggedIn", "true");
+          localStorage.setItem("username", username);
+          localStorage.removeItem("isAdmin");
+          window.location.href = "community.html";
+          return;
+        }
+
+        alert("Please enter username and password.");
+      }
+
+      function handleSignUp(e) {
+        const username = document.getElementById("signupUsername").value;
+        const email = document.getElementById("signupEmail").value;
+        const password = document.getElementById("signupPassword").value;
+        const confirmPassword = document.getElementById(
+          "signupConfirmPassword"
+        ).value;
+
+        if (!username || !email || !password || !confirmPassword) {
+          alert("Please fill in all fields");
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          alert("Passwords do not match");
+          return;
+        }
+
+        console.log("Sign Up:", { username, email, password });
+        alert("Account created successfully! Redirecting...");
+
+        // Set user as logged in
+        localStorage.setItem("userLoggedIn", "true");
+        localStorage.setItem("username", username);
+        localStorage.setItem("email", email);
+
+        setTimeout(() => {
+          window.location.href = "community.html";
+        }, 500);
+      }
+
+      // Attach to any sign-in form/button present on the page
+      document.addEventListener("DOMContentLoaded", () => {
+        // remove explicit "login as admin" elements if present
+        const explicitAdmin =
+          document.getElementById("loginAsAdminBtn") ||
+          document.querySelector(".login-as-admin");
+        if (explicitAdmin) explicitAdmin.remove();
+
+        const signInForm =
+          document.getElementById("signInForm") ||
+          document.getElementById("signin-form") ||
+          document.querySelector("form.sign-in") ||
+          document.querySelector("form");
+
+        if (signInForm) {
+          signInForm.addEventListener("submit", handleSignIn);
+        } else {
+          // if no form, wire a click on a sign-in button if present
+          const signInBtn =
+            document.getElementById("signInBtn") ||
+            document.querySelector(".sign-in-btn");
+          if (signInBtn) signInBtn.addEventListener("click", handleSignIn);
+        }
+      });
+
+      // Initialize with Sign In
+      container.classList.add("sign-in");
+      container.classList.remove("sign-up");
+    </script>
+  </body>
+</html>

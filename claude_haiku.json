@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "version": "4.5",
+  "scope": "all-clients",
+  "repository_flag": true,
+  "note": "This is a repository-level flag only. Actual model enablement requires configuring the model provider, billing, and any server-side feature flags.",
+  "last_updated": "2026-01-09"
+}
